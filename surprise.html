@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine?</title>
+
+<style>
+    body {
+        height: 100vh;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(#ffdee9, #b5fffc);
+        font-family: Arial, sans-serif;
+    }
+
+    .container {
+        width: 90%;
+        max-width: 360px;
+        height: 280px;
+        background: #fff;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        text-align: center;
+        position: relative;
+        padding-top: 30px;
+    }
+
+    h1 {
+        font-size: 20px;
+        padding: 0 15px;
+    }
+
+    button {
+        width: 120px;
+        padding: 12px;
+        font-size: 18px;
+        border: none;
+        border-radius: 25px;
+        position: absolute;
+    }
+
+    #yes {
+        background: #28a745;
+        color: white;
+        left: 20px;
+        bottom: 25px;
+    }
+
+    #no {
+        background: #dc3545;
+        color: white;
+        right: 20px;
+        bottom: 25px;
+        touch-action: none; /* VERY IMPORTANT */
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Will you be my Valentine, of course RAJU? ❤️</h1>
+    <button id="yes" onclick="yesClicked()">Yes</button>
+    <button id="no">No</button>
+</div>
+
+<script>
+    const noBtn = document.getElementById("no");
+    const container = document.querySelector(".container");
+
+    function moveNo() {
+        const maxX = container.clientWidth - noBtn.offsetWidth;
+        const maxY = container.clientHeight - noBtn.offsetHeight;
+
+        const x = Math.random() * maxX;
+        const y = Math.random() * maxY;
+
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+
+    // Mobile + desktop BOTH
+    noBtn.addEventListener("touchstart", moveNo);
+    noBtn.addEventListener("mouseover", moveNo);
+    noBtn.addEventListener("click", function(e){
+        e.preventDefault();
+        moveNo();
+    });
+
+    function yesClicked() {
+        document.body.innerHTML = `
+            <div style="text-align:center;">
+                <h1>Yayyy ❤️🥰</h1>
+                <p>RAJU just said YES 😉</p>
+            </div>`;
+    }
+</script>
+
+</body>
+</html>
